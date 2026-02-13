@@ -1,36 +1,82 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# GitHub PR Performance Analyzer
 
-## Getting Started
+Project to analyze the performance of Pull Requests on GitHub, providing metrics on review time, size, and team engagement.
 
-First, run the development server:
+## 🚀 Features
 
+### Core
+- **Authentication:** Secure GitHub OAuth login with Supabase.
+- **RBAC:** Role-Based Access Control (Super Admin, Manager, Developer, Pending).
+- **Security:** AES-256 Encryption for sensitive tokens.
+
+### Data & Analytics
+- **Ingestion Engine:** Robust GitHub API client with rate-limiting and throttling.
+- **Normalization:** Standardized PR metrics (Additions, Deletions, Cycle Time).
+- **Dashboards:** Interactive reports visualization (Time to Merge, Throughput, Size).
+
+---
+
+## 🛠 Tech Stack
+
+- **Framework:** Next.js 14+ (App Router)
+- **Language:** TypeScript
+- **Database:** Supabase (PostgreSQL)
+- **Styling:** TailwindCSS + Shadcn/UI
+- **Auth:** Supabase Auth (GitHub Provider)
+
+---
+
+## 🏁 Getting Started
+
+### 1. Prerequisites
+- Node.js 18+
+- Supabase Project
+
+### 2. Environment Setup
+Copy `.env.example` to `.env.local`:
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+cp .env.example .env.local
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Generate a secure encryption key for `DATA_ENCRYPTION_KEY`:
+```bash
+node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
+```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Fill in your Supabase and GitHub credentials in `.env.local`.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### 3. Database Setup
+Run the SQL migration located in `supabase/migrations/20260213_initial_schema.sql` in your Supabase SQL Editor.
 
-## Learn More
+### 4. Run Locally
+```bash
+npm install
+npm run dev
+```
 
-To learn more about Next.js, take a look at the following resources:
+---
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## 📍 Key Routes & Workflows
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### 👑 Admin
+- **/admin/settings**: Configure the **GitHub System Token** (PAT). *Required for ingestion.*
+- **/admin/team**: Manage user roles (Promote Pending users).
 
-## Deploy on Vercel
+### 💻 Developer
+- **/dev/ingest**: Tool to manually trigger PR ingestion for a repository.
+  - *Usage:* Enter `owner` (e.g., `facebook`) and `repo` (e.g., `react`).
+- **/dev/reports**: View your personal PR impact (Coming Soon).
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### 📊 Manager / User
+- **/dashboard**: Main overview.
+- **/dashboard/reports**: Detailed analytics. Enter `owner/repo` to view stats.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+---
+
+## 🤖 AIOS Integration
+This project is managed by AIOS (Artificial Intelligence Operating System).
+- **Core:** `.aios-core/`
+- **Agents:** `.agent/`
+- **Orion (Master):** Orchestrates the project.
+- **Dex (Dev):** Implements code and features.
+- **Gage (DevOps):** Manages deployment.
