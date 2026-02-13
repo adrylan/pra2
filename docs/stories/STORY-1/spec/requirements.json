@@ -1,0 +1,97 @@
+{
+  "storyId": "STORY-1",
+  "gatheredAt": "2026-02-13T09:15:00Z",
+  "source": "prd",
+  "gatheredBy": "@pm",
+  "elicitationVersion": "2.0",
+  "functional": [
+    {
+      "id": "FR-1",
+      "description": "O projeto deve ser inicializado com Next.js 14+ usando App Router e TypeScript em modo strict.",
+      "priority": "P0",
+      "rationale": "Base tecnológica definida no PRD para garantir performance e tipagem estática.",
+      "acceptance": [
+        "Projeto criado com sucesso",
+        "App Router habilitado",
+        "TypeScript configurado com strict: true"
+      ]
+    },
+    {
+      "id": "FR-2",
+      "description": "TailwindCSS e Shadcn/UI devem estar instalados e configurados com tema padrão.",
+      "priority": "P0",
+      "rationale": "Padrão de estilização definido para o MVP.",
+      "acceptance": [
+        "TailwindCSS funcionando",
+        "Componentes Shadcn básicos instalados",
+        "Variáveis de tema CSS aplicadas"
+      ]
+    },
+    {
+      "id": "FR-3",
+      "description": "Cliente Supabase deve estar configurado e inicializado.",
+      "priority": "P0",
+      "rationale": "Backend e Auth dependem do Supabase.",
+      "acceptance": [
+        "Cliente Supabase instanciado corretamente",
+        "Conexão com projeto na cloud verificada"
+      ]
+    },
+    {
+      "id": "FR-4",
+      "description": "Estrutura de pastas deve seguir o padrão: app/, components/, lib/, types/.",
+      "priority": "P1",
+      "rationale": "Organização de código para manutenibilidade.",
+      "acceptance": [
+        "Diretórios criados",
+        "Arquivos de exemplo em cada diretório"
+      ]
+    },
+    {
+      "id": "FR-5",
+      "description": "Página canário (home) deve exibir nome do projeto e status 'online'.",
+      "priority": "P1",
+      "rationale": "Validação visual de que o deploy/setup funcionou.",
+      "acceptance": [
+        "Acesso à raiz exibe página",
+        "Texto 'GitHub PR Performance Analyzer' visível",
+        "Status 'Online' visível"
+      ]
+    }
+  ],
+  "nonFunctional": [
+    {
+      "id": "NFR-1",
+      "category": "security",
+      "description": "Tokens e secrets devem ser armazenados apenas em variáveis de ambiente (.env), nunca commitados.",
+      "metric": "Nenhum secret no código fonte"
+    },
+    {
+      "id": "NFR-2",
+      "category": "maintainability",
+      "description": "Scripts de build e lint devem executar sem erros.",
+      "metric": "Exit code 0 em npm run build/lint"
+    }
+  ],
+  "constraints": [
+    {
+      "id": "CON-1",
+      "type": "technical",
+      "description": "Stack obrigatória: Next.js 14+, Supabase, TailwindCSS.",
+      "impact": "Não utilizar outras frameworks CSS ou Backend."
+    }
+  ],
+  "assumptions": [
+    {
+      "id": "ASM-1",
+      "description": "Acesso à internet disponível para instalação de pacotes.",
+      "risk_if_wrong": "high",
+      "validation_needed": false
+    }
+  ],
+  "domainModel": [],
+  "interactions": [],
+  "edgeCases": [],
+  "terminology": [],
+  "openQuestions": []
+}
