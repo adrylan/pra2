@@ -45,7 +45,23 @@ Navigate to **Settings > API**:
    - **GitHub Client Secret**
 4. Click **Save**
 
-## 5. Update Environment Variables
+## 5. Security Configuration
+
+Generate a secure encryption key for storing sensitive tokens:
+
+**Using Node.js (Recommended):**
+```bash
+node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
+```
+
+**Using OpenSSL:**
+```bash
+openssl rand -hex 32
+```
+
+Add this key to your `.env.local` as `DATA_ENCRYPTION_KEY`.
+
+## 6. Update Environment Variables
 
 Create `.env.local`:
 
