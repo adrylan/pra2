@@ -1,46 +1,36 @@
-# GitHub PR Performance Analyzer
+This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
-> Created with Synkra AIOS-FullStack
+## Getting Started
 
-## Overview
-
-AI-powered performance review tool for development teams. Analyzes GitHub Pull Requests and generates structured, unbiased performance reports using GPT-4o.
-
-## Project Status
-
-**Version:** MVP 2.0 (Internal Edition)  
-**Status:** 🚧 In Development  
-**Stack:** Next.js 14+ | Supabase | OpenAI GPT-4o
-
-## Quick Start
+First, run the development server:
 
 ```bash
-# Install dependencies
-npm install
-
-# Setup environment
-cp .env.example .env.local
-# Edit .env.local with your credentials
-
-# Run development server
 npm run dev
+# or
+yarn dev
+# or
+pnpm dev
+# or
+bun dev
 ```
 
-## Documentation
+Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
-- 📋 [PRD](./docs/prd/prd.md) - Product Requirements Document
-- 🏗️ [Architecture](./docs/architecture/) - Technical architecture (coming soon)
-- 📖 [Stories](./docs/stories/) - Development stories
+You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
 
-## Development Workflow
+This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
-This project follows AIOS development methodology:
+## Learn More
 
-1. Stories created by @sm (Scrum Master)
-2. Implementation by @dev
-3. Quality assurance by @qa  
-4. Deployment by @devops
+To learn more about Next.js, take a look at the following resources:
 
----
+- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
+- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
 
-**Managed by:** AIOS-Master (Orion) 👑
+You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+
+## Deploy on Vercel
+
+The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+
+Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
