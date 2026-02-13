@@ -1,0 +1,50 @@
+import 'server-only'
+import crypto from 'crypto'
+
+const ENCRYPTION_KEY = process.env.DATA_ENCRYPTION_KEY // Must be 256 bits (32 characters)
+const IV_LENGTH = 16 // For AES, this is always 16
+
+export function encrypt(text: string): string {
+    if (!ENCRYPTION_KEY) {
+        throw new Error('DATA_ENCRYPTION_KEY is not set')
+    }
+
+    // Generate random IV
+    const iv = crypto.randomBytes(IV_LENGTH)
+    const key = Buffer.from(ENCRYPTION_KEY, 'hex')
+
+    // Create cipher
+    const cipher = crypto.createCipheriv('aes-256-gcm', key, iv)
+    let encrypted = cipher.update(text, 'utf8', 'hex')
+    encrypted += cipher.final('hex')
+
+    // Get auth tag
+    const authTag = cipher.getAuthTag()
+
+    // Format: iv:authTag:encrypted
+    return `${iv.toString('hex')}:${authTag.toString('hex')}:${encrypted}`
+}
+
+export function decrypt(text: string): string {
+    if (!ENCRYPTION_KEY) {
+        throw new Error('DATA_ENCRYPTION_KEY is not set')
+    }
+
+    const [ivHex, authTagHex, encryptedHex] = text.split(':')
+
+    if (!ivHex || !authTagHex || !encryptedHex) {
+        throw new Error('Invalid encrypted format')
+    }
+
+    const iv = Buffer.from(ivHex, 'hex')
+    const authTag = Buffer.from(authTagHex, 'hex')
+    const key = Buffer.from(ENCRYPTION_KEY, 'hex')
+
+    const decipher = crypto.createDecipheriv('aes-256-gcm', key, iv)
+    decipher.setAuthTag(authTag)
+
+    let decrypted = decipher.update(encryptedHex, 'hex', 'utf8')
+    decrypted += decipher.final('utf8')
+
+    return decrypted
+}
